@@ -3,14 +3,107 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Старт семестрового проекта</title>
+    <meta name="theme-color" content="#141123" />
+    <title>После титров · Киноклуб</title>
   </head>
   <body>
-    <main>
-      <h1>Стартовый проект</h1>
-      <p id="startup-status">Модуль TypeScript ещё не подключён.</p>
-      <p>Задание и требования находятся в README.md.</p>
+    <a class="skip" href="#catalog">Перейти к каталогу</a>
+    <header class="hero">
+      <div class="wrap hero__layout">
+        <div>
+          <p class="eyebrow">Учебный киноклуб</p>
+          <h1>После титров</h1>
+          <p class="hero__description">
+            Посмотри фильм, останься на обсуждение. Выбери показ и забронируй до пяти мест.
+          </p>
+        </div>
+        <img id="hero-mark" width="170" height="120" alt="" />
+      </div>
+    </header>
+    <main class="wrap layout">
+      <section class="catalog" id="catalog" aria-labelledby="catalog-heading">
+        <h2 id="catalog-heading">Программа показов</h2>
+        <div class="filters">
+          <label
+            >Поиск по названию <input id="query" type="search" placeholder="Например, ВАЛЛ"
+          /></label>
+          <label
+            >Категория
+            <select id="category">
+              <option value="">Все категории</option>
+            </select></label
+          >
+          <button id="reset-filters" type="button" class="button button--muted">
+            Сбросить фильтры
+          </button>
+        </div>
+        <p id="catalog-status" role="status" data-testid="catalog-status"></p>
+        <button id="retry" type="button" class="button button--muted" hidden>
+          Повторить обновление
+        </button>
+        <div id="cards" class="catalog__cards" data-testid="catalog"></div>
+      </section>
+      <section class="panel booking" aria-labelledby="booking-heading">
+        <h2 id="booking-heading">Бронирование</h2>
+        <p id="detail" class="detail">Выберите показ в каталоге.</p>
+        <p id="item-error" class="error" aria-live="polite"></p>
+        <form id="form" novalidate>
+          <label
+            >Имя
+            <input id="name" name="name" autocomplete="name" aria-describedby="name-error" required
+          /></label>
+          <p id="name-error" class="error"></p>
+          <label
+            >Почта
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              aria-describedby="email-error"
+              required
+          /></label>
+          <p id="email-error" class="error"></p>
+          <label
+            >Мест (1-5)
+            <input
+              id="quantity"
+              name="quantity"
+              inputmode="numeric"
+              value="1"
+              aria-describedby="quantity-error"
+              required
+          /></label>
+          <p id="quantity-error" class="error"></p>
+          <label
+            >Комментарий
+            <textarea
+              id="comment"
+              name="comment"
+              rows="2"
+              aria-describedby="comment-error"
+            ></textarea>
+          </label>
+          <p id="comment-error" class="error"></p>
+          <button id="submit" class="button" data-testid="submit">Забронировать</button>
+        </form>
+        <div class="actions">
+          <button id="save" type="button" class="button button--muted">Сохранить черновик</button>
+          <button id="clear" type="button" class="button button--muted">Очистить форму</button>
+        </div>
+        <p id="form-status" role="status" data-testid="form-status"></p>
+        <p id="storage-status" role="status"></p>
+      </section>
+      <section class="panel history" aria-labelledby="history-heading">
+        <h2 id="history-heading">Заявки</h2>
+        <button id="refresh" type="button" class="button button--muted">Обновить данные</button>
+        <p id="history-status" role="status"></p>
+        <ul id="bookings" data-testid="bookings"></ul>
+      </section>
     </main>
+    <footer class="wrap footer">
+      Учебный проект. Показы и бронирования учебные. Используйте вымышленные контактные данные.
+    </footer>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

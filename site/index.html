@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>После титров · О проекте</title>
+    <style>
+      body {
+        font: 1rem/1.5 system-ui;
+        max-width: 62rem;
+        margin: auto;
+        padding: 2rem 1rem;
+        color: #fff3e4;
+        background: #141123;
+      }
+      a {
+        color: #f4b76f;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+        max-height: 45rem;
+        height: auto;
+        border: 1px solid #564867;
+        border-radius: 0.6rem;
+      }
+      code {
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>После титров</h1>
+      <p>
+        Учебный киноклуб: поиск показов, бронирование мест и отмена заявки. Это страница проекта, не
+        запущенный сервис.
+      </p>
+      <p>
+        <a href="https://github.com/milanaa1/semester-1_final-project"
+          >Репозиторий и инструкция запуска</a
+        >
+        · <a href="version.txt">Идентификатор выпущенного образа</a>
+      </p>
+      <p>
+        Локальный запуск из копии репозитория: <code>docker compose up --build</code>, затем
+        <code>http://localhost:3000</code>.
+      </p>
+      <h2>Каталог и форма</h2>
+      <img src="catalog.png" alt="Каталог показов и форма бронирования на широком экране" />
+      <h2>Заявки на мобильном</h2>
+      <img src="mobile.png" alt="Заявки и кнопка отмены на узком экране" />
+    </main>
+  </body>
+</html>
