@@ -1,0 +1,65 @@
+name: Проверка и выпуск
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+  image:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Собрать, проверить и отправить образ
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_SHA}"
+          docker build --tag "$image" .
+          docker run --detach --name cinema -p 127.0.0.1:3000:3000 "$image"
+          curl --retry 10 --retry-connrefused --fail http://127.0.0.1:3000/api/items
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$image"
+          docker rm --force cinema
+          docker image rm "$image"
+          docker pull "$image"
+          docker run --detach --name cinema -p 127.0.0.1:3000:3000 "$image"
+          curl --retry 10 --retry-connrefused --fail http://127.0.0.1:3000/api/items
+          docker rm --force cinema
+  pages:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Добавить версию выпуска
+        run: |
+          printf 'ghcr.io/%s:%s\n' "${GITHUB_REPOSITORY,,}" "$GITHUB_SHA" > site/version.txt
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deployment

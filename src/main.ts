@@ -1,5 +1,8 @@
 import './styles.css'
+import './components/item-card'
+import { mount } from './ui/controller'
+import reel from './cinema.jpg'
 
-const status = document.getElementById('startup-status')
-if (!status) throw new Error('Не найден элемент startup-status')
-status.textContent = 'TypeScript-модуль подключён. Можно начинать работу.'
+const mark = document.querySelector('#hero-mark')
+if (mark instanceof HTMLImageElement) mark.src = reel
+mount()

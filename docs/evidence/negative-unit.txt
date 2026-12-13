@@ -1,0 +1,36 @@
+
+> posle-titrov@1.0.0 test
+> node node_modules/vitest/vitest.mjs run
+
+
+ RUN  v5.1.0 <корень проекта>
+
+ ❯ tests/cinema.test.ts (4 tests | 1 failed) 17ms
+   × U2: границы количества и остатка 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/cinema.test.ts > U2: границы количества и остатка
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/cinema.test.ts:23:25
+     21| test('U2: границы количества и остатка', () => {
+     22|   expect([1, 5, 0, 2.5, 6].map(validQuantity)).toEqual([true, true, fa…
+     23|   expect(canBook(3, 3)).toBe(true)
+       |                         ^
+     24|   expect(canBook(4, 3)).toBe(false)
+     25|   expect(canBook(1, 0)).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  16:37:34
+   Duration  206ms (transform 38%, tests 30%, import 24%, worker 8%)

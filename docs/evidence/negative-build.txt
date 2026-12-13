@@ -1,0 +1,9 @@
+
+> posle-titrov@1.0.0 build
+> npm run typecheck && vite build
+
+
+> posle-titrov@1.0.0 typecheck
+> node node_modules/typescript/bin/tsc --noEmit
+
+src/main.ts(10,7): error TS2322: Type 'number' is not assignable to type 'string'.

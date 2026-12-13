@@ -1,2 +1,1 @@
-// Расчёт остатка. R5, R6; проверки U1–U2.
-export {}
+export { canBook, remaining, validQuantity } from './rules.mjs'
