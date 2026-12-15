@@ -1,5 +1,5 @@
 import { record } from '../models/types'
-const key = 'cinemaclub:draft'
+const key = 'cinemaclub:draft:defense'
 export interface Draft {
   itemId: string
   name: string

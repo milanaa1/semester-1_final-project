@@ -22,6 +22,10 @@ function message(error: unknown) {
   return error instanceof Error ? error.message : 'Неизвестная ошибка.'
 }
 
+function bookingStatusLabel(status: Booking['status']): string {
+  return status === 'active' ? 'Действует' : 'Отменена'
+}
+
 export function mount() {
   const cards = element('cards', HTMLElement)
   const list = element('bookings', HTMLElement)
@@ -38,6 +42,16 @@ export function mount() {
   const submit = element('submit', HTMLButtonElement)
   const save = element('save', HTMLButtonElement)
   const clear = element('clear', HTMLButtonElement)
+
+  const actions = clear.parentElement
+  const narrow = window.matchMedia('(max-width: 480px)')
+  const placeClear = () => {
+  if (narrow.matches) submit.after(clear)
+  else actions?.append(clear)
+  }
+  narrow.addEventListener('change', placeClear)
+  placeClear()
+
   const fields = {
     name: element('name', HTMLInputElement),
     email: element('email', HTMLInputElement),
@@ -78,12 +92,22 @@ export function mount() {
     storageStatus.textContent += ' Не удалось восстановить черновик. Форма доступна.'
   }
 
+  const commentCount = element('comment-count', HTMLElement)
+  function renderCommentCount() {
+  commentCount.textContent = 'Комментарий: ' + fields.comment.value.length + ' / 200'
+  }
+  fields.comment.addEventListener('input', renderCommentCount)
+  form.addEventListener('reset', () => queueMicrotask(renderCommentCount))
+  renderCommentCount()
+
   function renderCatalog() {
     const needle = query.value.trim().toLocaleLowerCase('ru')
     const visible = (items ?? []).filter(
       (item) =>
         (!category.value || item.category === category.value) &&
-        item.title.toLocaleLowerCase('ru').includes(needle),
+        [item.title, item.description].some((text) =>
+          text.toLocaleLowerCase('ru').includes(needle),
+        ),
     )
     const nodes = visible.map((item) => {
       const card = cardNodes.get(item.id) ?? new ItemCard()
@@ -100,7 +124,7 @@ export function mount() {
     catalogStatus.textContent = loading
       ? 'Обновляем каталог…'
       : catalogError
-        ? catalogError + (items ? ' Показаны последние доступные данные.' : '')
+        ? catalogError
         : items?.length === 0
           ? 'Показов пока нет.'
           : visible.length === 0
@@ -139,7 +163,7 @@ export function mount() {
         ' · ' +
         date.format(new Date(booking.createdAt)) +
         ' · ' +
-        (booking.status === 'active' ? 'Активна' : 'Отменена')
+        bookingStatusLabel(booking.status)
       text.append(title, info)
       if (booking.comment) {
         const comment = document.createElement('p')
@@ -175,7 +199,12 @@ export function mount() {
     renderCatalog()
     historyStatus.textContent = 'Обновляем заявки…'
     const [itemsResult, bookingsResult] = await Promise.allSettled([getItems(), getBookings()])
-    catalogError = itemsResult.status === 'fulfilled' ? '' : message(itemsResult.reason)
+      catalogError =
+      itemsResult.status === 'fulfilled'
+        ? ''
+        : 'Не удалось загрузить каталог: ' +
+        message(itemsResult.reason).trim().replace(/[.!?…]+$/, '') +
+        '. Повторите попытку.'
     if (itemsResult.status === 'fulfilled') items = itemsResult.value
     if (bookingsResult.status === 'fulfilled') {
       bookings = bookingsResult.value
@@ -242,7 +271,7 @@ export function mount() {
     updateFilters()
     query.focus()
   }
-  cards.addEventListener('item-select', (event) => {
+  cards.addEventListener('defense-select', (event) => {
     if (event instanceof CustomEvent && typeof event.detail === 'string') {
       selected = event.detail
       clearErrors()
