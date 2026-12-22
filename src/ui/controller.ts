@@ -46,8 +46,8 @@ export function mount() {
   const actions = clear.parentElement
   const narrow = window.matchMedia('(max-width: 480px)')
   const placeClear = () => {
-  if (narrow.matches) submit.after(clear)
-  else actions?.append(clear)
+    if (narrow.matches) submit.after(clear)
+    else actions?.append(clear)
   }
   narrow.addEventListener('change', placeClear)
   placeClear()
@@ -94,7 +94,7 @@ export function mount() {
 
   const commentCount = element('comment-count', HTMLElement)
   function renderCommentCount() {
-  commentCount.textContent = 'Комментарий: ' + fields.comment.value.length + ' / 200'
+    commentCount.textContent = 'Комментарий: ' + fields.comment.value.length + ' / 200'
   }
   fields.comment.addEventListener('input', renderCommentCount)
   form.addEventListener('reset', () => queueMicrotask(renderCommentCount))
@@ -199,12 +199,14 @@ export function mount() {
     renderCatalog()
     historyStatus.textContent = 'Обновляем заявки…'
     const [itemsResult, bookingsResult] = await Promise.allSettled([getItems(), getBookings()])
-      catalogError =
+    catalogError =
       itemsResult.status === 'fulfilled'
         ? ''
         : 'Не удалось загрузить каталог: ' +
-        message(itemsResult.reason).trim().replace(/[.!?…]+$/, '') +
-        '. Повторите попытку.'
+          message(itemsResult.reason)
+            .trim()
+            .replace(/[.!?…]+$/, '') +
+          '. Повторите попытку.'
     if (itemsResult.status === 'fulfilled') items = itemsResult.value
     if (bookingsResult.status === 'fulfilled') {
       bookings = bookingsResult.value

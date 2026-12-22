@@ -42,7 +42,6 @@ function parseBooking(body) {
     name.trim().length > 60 ||
     typeof email !== 'string' ||
     !validEmail(email.trim()) ||
-    
     typeof comment !== 'string' ||
     comment.length > 200
   )
