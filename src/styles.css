@@ -256,3 +256,15 @@ textarea {
     transition: none;
   }
 }
+
+@media (width <= 480px) {
+  #submit,
+  #clear {
+    display: block;
+    width: 100%;
+  }
+
+  #clear {
+    margin-top: 12px;
+  }
+}

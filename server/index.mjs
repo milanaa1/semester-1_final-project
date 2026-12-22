@@ -42,7 +42,6 @@ function parseBooking(body) {
     name.trim().length > 60 ||
     typeof email !== 'string' ||
     !validEmail(email.trim()) ||
-    !validQuantity(quantity) ||
     typeof comment !== 'string' ||
     comment.length > 200
   )
@@ -85,6 +84,13 @@ async function api(req, res, path) {
   }
   const input = req.method === 'POST' ? parseBooking(body) : null
   if (req.method === 'POST' && !input) return fail(res, 'VALIDATION_ERROR')
+
+  if (input && (!validQuantity(input.quantity) || input.quantity > 3)) {
+    return json(res, 400, {
+      error: { code: 'VALIDATION_ERROR', message: 'Укажите целое число мест от 1 до 3.' },
+    })
+  }
+
   if (
     req.method === 'PATCH' &&
     (!isObject(body) || Object.keys(body).length !== 1 || body.status !== 'cancelled')

@@ -69,7 +69,7 @@ async function request<T>(
 function write(method: string, body: unknown): RequestInit {
   return { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }
 }
-export const getItems = () => request('/items', arrayOf(isItem))
+export const getItems = () => request('/items-defense-missing', arrayOf(isItem))
 export const getBookings = () => request('/bookings', arrayOf(isBooking))
 export const createBooking = (input: Input) => request('/bookings', isBooking, write('POST', input))
 export const cancelBooking = (id: string) =>
